@@ -19,7 +19,7 @@ class Placa implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, \Closure $fail): void
     {
-        $validator = \Insoutt\EcValidator\EcValidator::make();
+        $validator = EcValidator::make();
 
         if (! $validator->validatePlaca($value, $this->type)) {
             $fail('validation.'.$this->getName())->translate();
@@ -31,6 +31,9 @@ class Placa implements ValidationRule
         return match ($this->type) {
             EcValidator::VALIDATE_PLACA_CAR => 'ec_placa_car',
             EcValidator::VALIDATE_PLACA_MOTO => 'ec_placa_moto',
+            EcValidator::VALIDATE_PLACA_DIPLOMATIC => 'ec_placa_diplomatic',
+            EcValidator::VALIDATE_PLACA_TEMPORARY => 'ec_placa_temporary',
+            EcValidator::VALIDATE_PLACA_ARMED_FORCES => 'ec_placa_armed_forces',
             default => 'ec_placa',
         };
     }

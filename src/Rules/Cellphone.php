@@ -19,7 +19,7 @@ class Cellphone implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, \Closure $fail): void
     {
-        $validator = \Insoutt\EcValidator\EcValidator::make();
+        $validator = EcValidator::make();
 
         if (! $validator->validateCellphone($value, $this->type)) {
             $fail('validation.'.$this->getName())->translate();

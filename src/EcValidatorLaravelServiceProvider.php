@@ -43,6 +43,21 @@ class EcValidatorLaravelServiceProvider extends PackageServiceProvider
             'params' => [EcValidator::VALIDATE_PLACA_MOTO],
         ],
         [
+            'name' => 'ec_placa_diplomatic',
+            'class' => Placa::class,
+            'params' => [EcValidator::VALIDATE_PLACA_DIPLOMATIC],
+        ],
+        [
+            'name' => 'ec_placa_temporary',
+            'class' => Placa::class,
+            'params' => [EcValidator::VALIDATE_PLACA_TEMPORARY],
+        ],
+        [
+            'name' => 'ec_placa_armed_forces',
+            'class' => Placa::class,
+            'params' => [EcValidator::VALIDATE_PLACA_ARMED_FORCES],
+        ],
+        [
             'name' => 'ec_cellphone',
             'class' => Cellphone::class,
             'params' => [EcValidator::VALIDATE_GENERAL],

@@ -3,6 +3,7 @@
 namespace Insoutt\EcValidatorLaravel\Rules;
 
 use Illuminate\Contracts\Validation\ValidationRule;
+use Insoutt\EcValidator\EcValidator;
 
 class Ruc implements ValidationRule
 {
@@ -11,7 +12,7 @@ class Ruc implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, \Closure $fail): void
     {
-        $validator = \Insoutt\EcValidator\EcValidator::make();
+        $validator = EcValidator::make();
 
         if (! $validator->validateRuc($value)) {
             $fail('validation.ec_ruc')->translate();
