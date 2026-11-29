@@ -13,6 +13,9 @@ Con `insoutt/ec-validator-laravel` podrás realizar validaciones de distintos da
 - Validar número de celular
 - Validar placa de carro
 - Validar placa de moto
+- Validar placa diplomática
+- Validar placa temporal
+- Validar placa de fuerzas armadas
 
 Si crees que falta validar alguna información adicional puedes crear una sugerencia en el [Foro de Discuciones](https://github.com/insoutt/ec-validator-laravel/discussions/new?category=ideas) para desarrollarla o también puedes crear un [Pull Request](https://github.com/insoutt/ec-validator-laravel/pulls) para ser implementado.
 ## Instalación
@@ -44,6 +47,9 @@ $request->validate([
 | `ec_placa` | Validar placa de un vehículo | `ABC0123`, `JB123A` |
 | `ec_placa_moto` | Validar placa de una moto | `JB123A` |
 | `ec_placa_car` | Validar placa de un carro | `ABC1234` |
+| `ec_placa_diplomatic` | Validar placa diplomática | `CD1234` |
+| `ec_placa_temporary` | Validar placa temporal | `IT1234` |
+| `ec_placa_armed_forces` | Validar placa de fuerzas armadas | `FAE1234`, `FTA1234` |
 | `ec_cellphone` | Validar número de celular | `0991234567` `593991234567` |
 | `ec_cellphone_national` | Validar número de celular sin código internacional | `0991234567` |
 | `ec_cellphone_international` | Validar número de celular con código internacional (sin `+`) | `593991234567` |

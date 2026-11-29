@@ -64,4 +64,55 @@ class PlacaTest extends TestCase
 
         $this->assertTrue($validator->passes());
     }
+
+    public function test_diplomatic_placa()
+    {
+        $validator = Validator::make(
+            ['myparam' => 'CD1234'],
+            ['myparam' => 'ec_placa_diplomatic']
+        );
+
+        $this->assertTrue($validator->passes());
+
+        $validator = Validator::make(
+            ['myparam' => 'XX1234'],
+            ['myparam' => 'ec_placa_diplomatic']
+        );
+
+        $this->assertFalse($validator->passes());
+    }
+
+    public function test_temporary_placa()
+    {
+        $validator = Validator::make(
+            ['myparam' => 'IT1234'],
+            ['myparam' => 'ec_placa_temporary']
+        );
+
+        $this->assertTrue($validator->passes());
+
+        $validator = Validator::make(
+            ['myparam' => 'CD1234'],
+            ['myparam' => 'ec_placa_temporary']
+        );
+
+        $this->assertFalse($validator->passes());
+    }
+
+    public function test_armed_forces_placa()
+    {
+        $validator = Validator::make(
+            ['myparam' => 'FAE1234'],
+            ['myparam' => 'ec_placa_armed_forces']
+        );
+
+        $this->assertTrue($validator->passes());
+
+        $validator = Validator::make(
+            ['myparam' => 'ABC1234'],
+            ['myparam' => 'ec_placa_armed_forces']
+        );
+
+        $this->assertFalse($validator->passes());
+    }
 }
